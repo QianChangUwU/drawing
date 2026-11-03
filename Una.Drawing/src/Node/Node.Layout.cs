@@ -38,6 +38,13 @@ public partial class Node
     private Size      _previousSize    = new(0, 0);
 
     /// <summary>
+    /// Whether this node is pending a layout recomputation. While this is
+    /// false, the bounds computed during the previous frame are still valid,
+    /// so callers can skip an explicit <see cref="ComputeBoundingSize"/>.
+    /// </summary>
+    public bool NeedsReflow => _mustReflow;
+
+    /// <summary>
     /// Computes the bounding size of this node and all its descendants. This method
     /// is invoked automatically when the node is rendered when a reflow is required.
     /// You can call this method if you need to know the size of the node before it
